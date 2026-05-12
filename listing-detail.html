@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Listing Detail — Trove Marketplace">
+    <title>Listing — Trove</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ── Page ── */
+        .detail-page { padding-top: 68px; min-height: 100vh; }
+
+        .breadcrumb { padding: 14px 0 0; display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--text-muted); flex-wrap: wrap; }
+        .breadcrumb a { color: var(--text-muted); transition: color var(--transition); }
+        .breadcrumb a:hover { color: var(--accent-green); }
+
+        /* ── 3-column grid ── */
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 340px 1fr 270px;
+            gap: 24px;
+            padding: 20px 0 60px;
+            align-items: start;
+        }
+
+        /* ── Left: gallery + seller ── */
+        .gallery { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 12px; }
+
+        .main-img-wrap { border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--border); background: var(--bg-card); position: relative; }
+        .main-img-wrap img { width: 100%; height: 320px; object-fit: cover; display: block; }
+        .main-img-placeholder { width: 100%; height: 320px; display: flex; align-items: center; justify-content: center; font-size: 5rem; }
+
+        .img-badges { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; }
+        .img-share { position: absolute; top: 12px; right: 12px; }
+        .btn-share { width: 34px; height: 34px; border-radius: 50%; background: rgba(13,17,23,0.7); backdrop-filter: blur(10px); border: 1px solid var(--border); color: var(--text-secondary); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; transition: all var(--transition); }
+        .btn-share:hover { border-color: var(--border-hover); color: var(--accent-green); }
+
+        .thumb-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .thumb-item { height: 60px; border-radius: var(--radius-sm); overflow: hidden; border: 2px solid transparent; cursor: pointer; transition: all var(--transition); background: var(--bg-card); }
+        .thumb-item:hover { border-color: var(--border-hover); }
+        .thumb-item.active { border-color: var(--accent-green); }
+        .thumb-item img { width: 100%; height: 100%; object-fit: cover; }
+
+        .views-row { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-muted); padding: 0 2px; }
+
+        /* Seller card */
+        .seller-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+        .seller-top { display: flex; align-items: center; gap: 12px; }
+        .seller-card-avatar { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; font-weight: 800; flex-shrink: 0; color: #fff; }
+        .seller-card-info { flex: 1; min-width: 0; }
+        .seller-card-name { font-weight: 700; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .seller-card-phone { font-size: 0.8rem; color: var(--text-secondary); }
+        .seller-card-meta { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+        .seller-ads-badge { padding: 2px 8px; border-radius: var(--radius-full); background: rgba(16,185,129,0.1); color: var(--accent-green); font-size: 0.7rem; font-weight: 600; flex-shrink: 0; white-space: nowrap; }
+        .seller-rating-row { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--border); padding-top: 10px; }
+        .stars-row { color: var(--accent-amber); font-size: 0.85rem; letter-spacing: 1px; }
+        .seller-reviews { font-size: 0.78rem; color: var(--text-muted); }
+        .seller-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .seller-actions .btn { justify-content: center; font-size: 0.82rem; padding: 9px 12px; border-radius: var(--radius-md); }
+
+        .safety-note { font-size: 0.75rem; color: var(--text-muted); line-height: 1.6; padding: 10px 12px; background: rgba(245,158,11,0.04); border: 1px solid rgba(245,158,11,0.12); border-radius: var(--radius-md); }
+
+        /* ── Center: detail panel ── */
+        .detail-panel { display: flex; flex-direction: column; }
+        .detail-title { font-family: 'Outfit', sans-serif; font-size: clamp(1.1rem, 2vw, 1.5rem); font-weight: 800; line-height: 1.3; margin-bottom: 8px; }
+        .detail-price-wrap { margin-bottom: 14px; }
+        .detail-price { font-family: 'Outfit', sans-serif; font-size: 1.9rem; font-weight: 900; color: var(--accent-green); }
+        .detail-price .cur { font-size: 1rem; }
+
+        /* Tabs */
+        .detail-tabs { display: flex; align-items: center; border-bottom: 1px solid var(--border); margin-bottom: 20px; gap: 0; }
+        .detail-tab { padding: 10px 18px; font-size: 0.88rem; font-weight: 500; color: var(--text-muted); border-bottom: 2px solid transparent; cursor: pointer; transition: all var(--transition); margin-bottom: -1px; background: none; border-top: none; border-left: none; border-right: none; white-space: nowrap; }
+        .detail-tab:hover { color: var(--text-primary); }
+        .detail-tab.active { color: var(--text-primary); border-bottom-color: var(--accent-green); font-weight: 600; }
+        .detail-tab-more { margin-left: auto; padding: 6px 10px; color: var(--text-muted); font-size: 1.2rem; cursor: pointer; background: none; border: none; }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* Description */
+        .detail-desc { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.8; white-space: pre-line; margin-bottom: 20px; }
+
+        /* Info table */
+        .general-heading { font-family: 'Outfit', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; }
+        .info-table { width: 100%; border-collapse: collapse; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+        .info-table tr { border-bottom: 1px solid var(--border); }
+        .info-table tr:last-child { border-bottom: none; }
+        .info-table tr:nth-child(even) { background: var(--bg-secondary); }
+        .info-table td { padding: 12px 16px; font-size: 0.875rem; vertical-align: middle; }
+        .info-table td:first-child { font-weight: 600; color: var(--text-secondary); width: 140px; border-right: 1px solid var(--border); }
+
+        /* Make offer button */
+        .btn-make-offer { background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.3); color: var(--accent-amber); }
+        .btn-make-offer:hover { background: rgba(245,158,11,0.2); }
+
+        /* Offers list */
+        .offers-list { display: flex; flex-direction: column; gap: 14px; }
+        .offer-item { display: flex; gap: 12px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; }
+        .offer-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; flex-shrink: 0; font-size: 0.9rem; }
+        .offer-content { flex: 1; }
+        .offer-user-row { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+        .offer-username { font-weight: 700; font-size: 0.9rem; }
+        .offer-verified-badge { background: rgba(16,185,129,0.1); color: var(--accent-green); font-size: 0.68rem; padding: 2px 8px; border-radius: var(--radius-full); font-weight: 600; }
+        .offer-time { font-size: 0.75rem; color: var(--text-muted); margin-left: auto; }
+        .offer-amount { display: inline-block; background: rgba(16,185,129,0.15); color: var(--accent-green); font-size: 0.88rem; font-weight: 800; padding: 3px 10px; border-radius: var(--radius-sm); margin-bottom: 6px; }
+        .offer-message { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; }
+        .empty-offers { text-align: center; padding: 32px; background: var(--bg-secondary); border: 2px dashed var(--border); border-radius: var(--radius-md); color: var(--text-muted); }
+
+        /* Location tab */
+        .location-content { display: flex; align-items: center; gap: 14px; padding: 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+
+        /* ── Right: similar sidebar ── */
+        .similar-sidebar { position: sticky; top: 90px; }
+        .similar-title { font-weight: 700; font-size: 1rem; margin-bottom: 14px; }
+        .similar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .similar-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; cursor: pointer; transition: all var(--transition); display: block; text-decoration: none; color: inherit; }
+        .similar-card:hover { border-color: var(--border-hover); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+        .similar-card-img { width: 100%; height: 88px; object-fit: cover; display: block; }
+        .similar-card-placeholder { width: 100%; height: 88px; display: flex; align-items: center; justify-content: center; font-size: 2rem; background: var(--bg-secondary); }
+        .similar-card-body { padding: 8px; }
+        .similar-card-title { font-size: 0.76rem; font-weight: 500; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; margin-bottom: 5px; }
+        .similar-card-row { display: flex; align-items: center; justify-content: space-between; }
+        .similar-card-price { font-size: 0.82rem; font-weight: 700; color: var(--accent-green); }
+        .btn-sim-save { background: none; border: none; font-size: 0.9rem; cursor: pointer; color: var(--text-muted); padding: 2px; transition: color var(--transition); line-height: 1; }
+        .btn-sim-save:hover { color: var(--accent-rose); }
+
+        /* Loading */
+        .loading-spinner { width: 28px; height: 28px; border: 3px solid var(--border); border-top-color: var(--accent-green); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 32px auto; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Not found */
+        .not-found-box { text-align: center; padding: 100px 20px; grid-column: 1 / -1; }
+        .not-found-box .icon { font-size: 4rem; margin-bottom: 16px; opacity: 0.4; }
+        .not-found-box h2 { font-family: 'Outfit', sans-serif; font-size: 1.8rem; font-weight: 800; margin-bottom: 10px; }
+        .not-found-box p { color: var(--text-secondary); margin-bottom: 24px; }
+
+        /* Offer modal helpers */
+        .offer-amount-row { display: flex; align-items: center; }
+        .offer-currency { background: var(--bg-primary); border: 1px solid var(--border); border-right: none; border-radius: var(--radius-md) 0 0 var(--radius-md); padding: 11px 14px; font-weight: 700; color: var(--text-secondary); }
+        .offer-input { border-radius: 0 var(--radius-md) var(--radius-md) 0 !important; }
+
+        /* ── Responsive ── */
+        @media (max-width: 1060px) {
+            .detail-grid { grid-template-columns: 300px 1fr; }
+            .similar-sidebar { display: none; }
+        }
+        @media (max-width: 768px) {
+            .detail-grid { grid-template-columns: 1fr; padding: 14px 0 40px; }
+            .gallery { position: static; }
+            .main-img-wrap img, .main-img-placeholder { height: 260px; }
+        }
+        @media (max-width: 480px) {
+            .seller-actions { grid-template-columns: 1fr; }
+        }
+
+        /* ── Review UI ── */
+        .btn-write-review {
+            background: none; border: none; color: var(--accent-amber);
+            font-size: 0.75rem; font-weight: 600; cursor: pointer; padding: 0;
+            margin-left: auto; transition: opacity var(--transition);
+            text-decoration: underline; text-underline-offset: 2px;
+        }
+        .btn-write-review:hover { opacity: 0.75; }
+
+        .review-stars-display { display: flex; align-items: center; gap: 2px; }
+        .review-stars-display .s { font-size: 0.9rem; color: var(--text-muted); transition: color 0.12s; }
+        .review-stars-display .s.filled { color: var(--accent-amber); }
+
+        .star-picker { display: flex; gap: 6px; justify-content: center; margin: 4px 0 2px; }
+        .star-picker .sp-star {
+            font-size: 2rem; background: none; border: none;
+            color: rgba(255,255,255,0.15); cursor: pointer; padding: 2px;
+            transition: color 0.1s, transform 0.1s; line-height: 1;
+        }
+        .star-picker .sp-star.lit { color: var(--accent-amber); }
+        .star-picker .sp-star:hover { transform: scale(1.2); }
+
+        .star-label { text-align: center; font-size: 0.82rem; color: var(--text-muted); min-height: 1.2em; margin-bottom: 14px; }
+
+        .review-list { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+        .review-item { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; }
+        .review-item-header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+        .review-item-stars { color: var(--accent-amber); font-size: 0.82rem; letter-spacing: 1px; }
+        .review-item-date { font-size: 0.72rem; color: var(--text-muted); margin-left: auto; }
+        .review-item-text { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; }
+    </style>
+</head>
+
+<body>
+
+    <!-- ─── Navbar ─── -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon">🛍️</div>
+                Trove
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="marketplace.html">Marketplace</a></li>
+                <li><a href="events.html">Events</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="events.html" class="btn btn-ghost btn-sm">🏔️ Events</a>
+                <a href="marketplace.html" class="btn btn-primary btn-sm">+ Post Listing</a>
+            </div>
+            <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="detail-page">
+        <div class="container">
+
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb">
+                <a href="index.html">Home</a>
+                <span>›</span>
+                <a href="marketplace.html">Marketplace</a>
+                <span>›</span>
+                <span id="breadcrumb-title">Loading…</span>
+            </nav>
+
+            <!-- Detail grid — JS injects 3-column layout here -->
+            <div class="detail-grid" id="detail-content"></div>
+
+        </div>
+    </main>
+
+    <!-- ─── Review Modal ─── -->
+    <div class="modal-overlay" id="review-modal">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="review-modal-title">
+            <div class="modal-header">
+                <h2 id="review-modal-title">⭐ Rate this Seller</h2>
+                <button class="modal-close" onclick="closeModal('review-modal')" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body">
+                <p style="color:var(--text-secondary);font-size:0.88rem;margin-bottom:16px">
+                    Share your experience with <strong id="review-seller-name"></strong>.
+                </p>
+
+                <div class="form-group" style="text-align:center">
+                    <div class="star-picker" id="review-star-picker">
+                        <button class="sp-star" data-val="1" onmouseenter="hoverStar(1)" onmouseleave="resetStars()" onclick="selectStar(1)">★</button>
+                        <button class="sp-star" data-val="2" onmouseenter="hoverStar(2)" onmouseleave="resetStars()" onclick="selectStar(2)">★</button>
+                        <button class="sp-star" data-val="3" onmouseenter="hoverStar(3)" onmouseleave="resetStars()" onclick="selectStar(3)">★</button>
+                        <button class="sp-star" data-val="4" onmouseenter="hoverStar(4)" onmouseleave="resetStars()" onclick="selectStar(4)">★</button>
+                        <button class="sp-star" data-val="5" onmouseenter="hoverStar(5)" onmouseleave="resetStars()" onclick="selectStar(5)">★</button>
+                    </div>
+                    <div class="star-label" id="star-label">Tap a star to rate</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="review-text">Your Review <span style="color:var(--text-muted);font-weight:400">(optional)</span></label>
+                    <textarea id="review-text" class="form-textarea" placeholder="Describe your experience with this seller…" style="min-height:90px"></textarea>
+                </div>
+
+                <div style="display:flex;gap:12px;margin-top:4px">
+                    <button class="btn btn-ghost btn-full" onclick="closeModal('review-modal')">Cancel</button>
+                    <button class="btn btn-amber btn-full" onclick="submitReview()">Post Review ⭐</button>
+                </div>
+
+                <div id="existing-reviews"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── Make Offer Modal ─── -->
+    <div class="modal-overlay" id="offer-modal">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="offer-modal-title">
+            <div class="modal-header">
+                <h2 id="offer-modal-title">💬 Make an Offer</h2>
+                <button class="modal-close" onclick="closeModal('offer-modal')" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body">
+                <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:18px">Enter your best offer below.
+                    The seller will be notified and can accept, decline, or counter.</p>
+                <div class="form-group">
+                    <label class="form-label" for="offer-price">Your Offer</label>
+                    <div class="offer-amount-row">
+                        <span class="offer-currency">NPR</span>
+                        <input type="number" id="offer-price" class="form-input offer-input" placeholder="0.00" min="1" style="flex:1">
+                    </div>
+                    <div class="form-hint" id="offer-hint"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="offer-msg">Message to Seller (optional)</label>
+                    <textarea id="offer-msg" class="form-textarea"
+                        placeholder="Hi! I'm interested in this item. Would you accept…"
+                        style="min-height:80px"></textarea>
+                </div>
+                <div style="display:flex;gap:12px;margin-top:4px">
+                    <button class="btn btn-ghost btn-full" onclick="closeModal('offer-modal')">Cancel</button>
+                    <button class="btn btn-amber btn-full" onclick="submitOffer()">Send Offer 🚀</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── Footer ─── -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="nav-logo" style="font-size:1.3rem">
+                        <div class="logo-icon">🛍️</div>
+                        Trove
+                    </div>
+                    <p>Nepal's community marketplace for buying and selling new and second-hand items.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="marketplace.html">Electronics</a></li>
+                        <li><a href="marketplace.html">Clothing</a></li>
+                        <li><a href="marketplace.html">Sports</a></li>
+                        <li><a href="marketplace.html">Books</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Safe Trading</a></li>
+                        <li><a href="#">Report Item</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Trove</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="marketplace.html">Marketplace</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="#">About</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Trove. All rights reserved.</p>
+                <div class="footer-badges"><span class="footer-badge">🔒 Safe Trading</span></div>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+    <script src="main.js"></script>
+    <script src="auth.js"></script>
+    <script src="marketplace.js"></script>
+    <script src="listing-detail.js"></script>
+</body>
+
+</html>

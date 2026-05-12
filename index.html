@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Trove | The modern marketplace to buy, sell, and discover events in your community. Find unique items and join exciting local activities.">
+  <title>Trove | Buy, Sell & Discover Events</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Index-specific */
+    .hero-section {
+      padding-top: 68px;
+    }
+
+    .trusted-strip {
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-secondary);
+    }
+
+    .trusted-row {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .trusted-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .trusted-badges {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .trusted-badge-item {
+      padding: 6px 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .how-section {
+      padding: 80px 0;
+    }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .how-card {
+      text-align: center;
+      padding: 36px 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      transition: all var(--transition);
+    }
+
+    .how-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+    }
+
+    .how-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-green), var(--accent-blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin: 0 auto 16px;
+      box-shadow: var(--shadow-green);
+    }
+
+    .how-card h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .how-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .testimonials-section {
+      padding: 0 0 80px;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .testimonial {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .testimonial-text {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+
+    .testimonial-text::before {
+      content: '"';
+      font-size: 1.8rem;
+      color: var(--accent-green);
+      line-height: 0;
+      vertical-align: -0.5rem;
+      margin-right: 4px;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .t-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .t-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .t-role {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .stars {
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      margin-bottom: 2px;
+    }
+
+    .cta-section {
+      padding: 80px 0;
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.08));
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      border-radius: var(--radius-xl);
+      padding: 64px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(16, 185, 129, 0.05), transparent);
+    }
+
+    /* Shimmer on how-card number */
+    .how-num {
+      transition: box-shadow var(--transition);
+    }
+
+    /* Float cards glint */
+    .hero-float-card {
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    .hero-float-card2 {
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4), var(--shadow-amber), inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+
+    /* Testimonial stars pop */
+    .stars { color: var(--accent-amber); }
+
+    /* Trusted strip subtle shimmer */
+    .trusted-strip {
+      background: linear-gradient(180deg, rgba(16,185,129,0.03) 0%, var(--bg-secondary) 100%);
+    }
+
+    .cta-box h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .cta-box p {
+      color: var(--text-secondary);
+      max-width: 500px;
+      margin: 0 auto 36px;
+      font-size: 1rem;
+      position: relative;
+    }
+
+    .cta-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    @media(max-width:768px) {
+
+      .how-grid,
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .trusted-row {
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ─── Navbar ─── -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">🛍️</div>
+        Trove
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="marketplace.html">Marketplace</a></li>
+        <li><a href="events.html">Events</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="marketplace.html" class="btn btn-ghost btn-sm">Browse</a>
+        <a href="marketplace.html?action=post" class="btn btn-primary btn-sm">Sell Now</a>
+      </div>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ─── Hero ─── -->
+  <section class="hero hero-section">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-left">
+          <div class="hero-badge"><span class="dot"></span>Nepal's Community Marketplace</div>
+          <h1 class="hero-title">
+            Buy, Sell &<br>
+            <span class="gradient-text">Discover Events</span><br>
+            Near You
+          </h1>
+          <p class="hero-desc">From second-hand treasures to brand-new gear — find what you need. Then join a trek,
+            workshop, or social event with local adventurers.</p>
+          <div class="hero-actions">
+            <a href="marketplace.html" class="btn btn-primary btn-lg">🛒 Shop Marketplace</a>
+            <a href="events.html" class="btn btn-amber btn-lg">🏔️ Explore Events</a>
+          </div>
+          <div class="hero-stats" id="hero-stats" style="display:none">
+            <div class="hero-stat">
+              <div class="num" id="stat-listings">0</div>
+              <div class="label">Active Listings</div>
+            </div>
+            <div class="hero-stat">
+              <div class="num" id="stat-events">0</div>
+              <div class="label">Live Events</div>
+            </div>
+            <div class="hero-stat">
+              <div class="num" id="stat-members">0</div>
+              <div class="label">Members</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-img-wrap">
+            <img src="hero_marketplace.png" alt="Marketplace hero">
+            <div class="hero-img-overlay"></div>
+          </div>
+          <div class="hero-float-card">
+            <div class="icon">📦</div>
+            <div class="info">
+              <strong>New listing sold!</strong>
+              <span>Sony Camera · NPR 2,97,000 · 2m ago</span>
+            </div>
+          </div>
+          <div class="hero-float-card2">
+            <div class="tag">🏔️ Trending Event</div>
+            <div class="count">14 going</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Trusted Strip ─── -->
+  <div class="trusted-strip">
+    <div class="container">
+      <div class="trusted-row">
+        <span class="trusted-label">Trusted by</span>
+        <div class="trusted-badges">
+          <span class="trusted-badge-item">🔒 Secure Payments</span>
+          <span class="trusted-badge-item">⭐ Verified Sellers</span>
+          <span class="trusted-badge-item">🚀 Same-Day Listings</span>
+          <span class="trusted-badge-item">💬 In-App Messaging</span>
+          <span class="trusted-badge-item">🌿 Community-Driven</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Feature Cards ─── -->
+  <section class="features-section">
+    <div class="container">
+      <div class="features-grid">
+        <!-- Marketplace Card -->
+        <a href="marketplace.html" class="feature-card green">
+          <div class="feature-icon green">🛍️</div>
+          <div>
+            <h2 class="gradient-text">Marketplace</h2>
+            <p>Buy and sell first-hand or second-hand items. Electronics, clothing, sports gear, books and more — all at
+              fair community prices.</p>
+          </div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:4px">
+            <li style="display:flex;align-items:center;gap:8px;font-size:0.88rem;color:var(--text-secondary)">
+              <span>✅</span>Post a listing in 60 seconds
+            </li>
+            <li style="display:flex;align-items:center;gap:8px;font-size:0.88rem;color:var(--text-secondary)">
+              <span>✅</span>New & second-hand categories
+            </li>
+            <li style="display:flex;align-items:center;gap:8px;font-size:0.88rem;color:var(--text-secondary)">
+              <span>✅</span>Verified community sellers
+            </li>
+          </ul>
+          <div class="feature-arrow">→</div>
+        </a>
+        <!-- Events Card -->
+        <a href="events.html" class="feature-card amber">
+          <div class="feature-icon amber">🏔️</div>
+          <div>
+            <h2 class="gradient-text-amber">Events</h2>
+            <p>Discover trekking, sports, workshops, food festivals and social events. Join or list your own and connect
+              with like-minded adventurers.</p>
+          </div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:4px">
+            <li style="display:flex;align-items:center;gap:8px;font-size:0.88rem;color:var(--text-secondary)">
+              <span>✅</span>RSVP with one click
+            </li>
+            <li style="display:flex;align-items:center;gap:8px;font-size:0.88rem;color:var(--text-secondary)">
+              <span>✅</span>Create & host your own events
+            </li>
+            <li style="display:flex;align-items:center;gap:8px;font-size:0.88rem;color:var(--text-secondary)">
+              <span>✅</span>Trekking, sports, social & more
+            </li>
+          </ul>
+          <div class="feature-arrow" style="color:var(--accent-amber)">→</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Featured Listings Strip ─── -->
+  <section class="featured-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-label">Hot Picks</div>
+          <h2 class="section-title">Featured Listings</h2>
+          <p class="section-desc">Editor's picks and trending items right now</p>
+        </div>
+        <a href="marketplace.html" class="btn btn-ghost btn-sm">See all →</a>
+      </div>
+      <div class="featured-scroll" id="featured-strip">
+        <!-- filled by marketplace.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Upcoming Events Strip ─── -->
+  <section class="featured-section" style="padding-top:0">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-label" style="color:var(--accent-amber)">Coming Up</div>
+          <h2 class="section-title">Upcoming Events</h2>
+          <p class="section-desc">Adventures and activities happening near you</p>
+        </div>
+        <a href="events.html" class="btn btn-ghost btn-sm">See all →</a>
+      </div>
+      <div class="featured-scroll" id="upcoming-events-strip">
+        <!-- filled by events.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── How It Works ─── -->
+  <section class="how-section">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:40px">
+        <div>
+          <div class="section-label">Simple & Fast</div>
+          <h2 class="section-title">How it works</h2>
+        </div>
+      </div>
+      <div class="how-grid">
+        <div class="how-card reveal">
+          <div class="how-num">1</div>
+          <div style="font-size:2rem;margin-bottom:12px">📝</div>
+          <h3>List or Browse</h3>
+          <p>Post your item or event in under a minute, or browse thousands of listings with smart filters.</p>
+        </div>
+        <div class="how-card reveal" style="transition-delay:0.1s">
+          <div class="how-num">2</div>
+          <div style="font-size:2rem;margin-bottom:12px">💬</div>
+          <h3>Connect</h3>
+          <p>Message sellers directly, RSVP to events, and join a vibrant community of buyers and adventurers.</p>
+        </div>
+        <div class="how-card reveal" style="transition-delay:0.2s">
+          <div class="how-num">3</div>
+          <div style="font-size:2rem;margin-bottom:12px">🎉</div>
+          <h3>Buy, Sell & Experience</h3>
+          <p>Complete your deal safely, or show up to an event and make memories. It's that simple.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─── CTA ─── -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Ready to <span class="gradient-text">join the community?</span></h2>
+        <p>Start buying, selling, or discovering events today. No account needed to browse — just dive in.</p>
+        <div class="cta-btns">
+          <a href="marketplace.html" class="btn btn-primary btn-lg">🛍️ Browse Listings</a>
+          <a href="events.html" class="btn btn-amber btn-lg">🏔️ Find an Event</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Footer ─── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo" style="font-size:1.3rem">
+            <div class="logo-icon">🛍️</div>
+            Trove
+          </div>
+          <p>Nepal's community marketplace for buying, selling, and discovering local events. Connect with your
+            community, find unique items, and create unforgettable experiences.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Marketplace</h4>
+          <ul>
+            <li><a href="marketplace.html">Browse All</a></li>
+            <li><a href="marketplace.html">Electronics</a></li>
+            <li><a href="marketplace.html">Clothing</a></li>
+            <li><a href="marketplace.html">Sports</a></li>
+            <li><a href="marketplace.html">Books</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Events</h4>
+          <ul>
+            <li><a href="events.html">All Events</a></li>
+            <li><a href="events.html">Trekking</a></li>
+            <li><a href="events.html">Sports</a></li>
+            <li><a href="events.html">Social</a></li>
+            <li><a href="events.html">Workshops</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Safety Tips</a></li>
+            <li><a href="#">Community Rules</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Trove. Made with ❤️ for the community.</p>
+        <div class="footer-badges">
+          <span class="footer-badge">🔒 Secure</span>
+          <span class="footer-badge">🌿 Community First</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+  <script src="main.js"></script>
+  <script src="auth.js"></script>
+  <script src="marketplace.js"></script>
+  <script src="events.js"></script>
+  <script>
+    (function loadStats() {
+      if (!window.db) { setTimeout(loadStats, 300); return; }
+      const statsEl = document.getElementById('hero-stats');
+      Promise.all([
+        window.db.collection('listings').get(),
+        window.db.collection('events').get(),
+        window.db.collection('users').get()
+      ]).then(([listings, events, users]) => {
+        const lCount = listings.size;
+        const eCount = events.size;
+        const mCount = users.size;
+        if (lCount + eCount + mCount === 0) return;
+        document.getElementById('stat-listings').textContent = lCount;
+        document.getElementById('stat-events').textContent = eCount;
+        document.getElementById('stat-members').textContent = mCount;
+        if (statsEl) statsEl.style.display = '';
+      }).catch(() => {});
+    })();
+  </script>
+</body>
+
+</html>

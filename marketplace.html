@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Trove Marketplace — Buy and sell new and second-hand items in your community. Electronics, clothing, sports gear, books and more.">
+    <title>Marketplace — Trove</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- ─── Navbar ─── -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon">🛍️</div>
+                Trove
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="marketplace.html">Marketplace</a></li>
+                <li><a href="events.html">Events</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="events.html" class="btn btn-ghost btn-sm">🏔️ Events</a>
+                <button class="btn btn-primary btn-sm" onclick="requireVerification('post-listing-modal')">+ Post
+                    Listing</button>
+            </div>
+            <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ─── Page Header ─── -->
+    <header class="page-header">
+        <div class="container">
+            <div class="hero-badge" style="margin:0 auto 20px;display:inline-flex">
+                <span class="dot"></span>Nepal's Community Marketplace
+            </div>
+            <h1>The <span class="gradient-text">Marketplace</span></h1>
+            <p>Find new and second-hand items from trusted community sellers. Everything from electronics to vintage
+                bikes.</p>
+            <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+                <button class="btn btn-primary" onclick="requireVerification('post-listing-modal')">+ Post a
+                    Listing</button>
+                <a href="events.html" class="btn btn-ghost">🏔️ Check Events Instead</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ─── Filters ─── -->
+    <div class="filters-section">
+        <div class="container">
+            <div class="filters-row">
+                <div class="search-wrap">
+                    <span class="icon">🔍</span>
+                    <input type="search" id="search-input" class="search-input"
+                        placeholder="Search listings, categories, sellers…" autocomplete="off">
+                </div>
+                <div class="filter-chips" id="category-chips">
+                    <button class="chip active" data-cat="All">All</button>
+                    <button class="chip" data-cat="Electronics">📱 Electronics</button>
+                    <button class="chip" data-cat="Clothing">👗 Clothing</button>
+                    <button class="chip" data-cat="Sports">🏋️ Sports</button>
+                    <button class="chip" data-cat="Books">📚 Books</button>
+                    <button class="chip" data-cat="Furniture">🪑 Furniture</button>
+                    <button class="chip" data-cat="Other">🎸 Other</button>
+                </div>
+                <select id="condition-filter" class="filter-select">
+                    <option value="All">Any Condition</option>
+                    <option value="New">New</option>
+                    <option value="Like New">Like New</option>
+                    <option value="Used">Used</option>
+                    <option value="For Parts">For Parts</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── Listings ─── -->
+    <main class="listings-section">
+        <div class="container">
+            <div class="results-bar">
+                <span class="results-count" id="results-count">Loading listings…</span>
+                <div class="view-toggle">
+                    <button class="view-btn active" title="Grid view">⊞</button>
+                    <button class="view-btn" title="List view">☰</button>
+                </div>
+            </div>
+            <div class="listings-grid" id="listings-grid">
+                <!-- Rendered by marketplace.js -->
+            </div>
+        </div>
+    </main>
+
+    <!-- ─── Post Listing Modal ─── -->
+    <div class="modal-overlay" id="post-listing-modal">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-listing">
+            <div class="modal-header">
+                <h2 id="modal-title-listing">📦 Post a Listing</h2>
+                <button class="modal-close" onclick="closeModal('post-listing-modal')" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="post-listing-form" novalidate>
+                    <div class="form-group">
+                        <label class="form-label" for="l-title">Title <span
+                                style="color:var(--accent-rose)">*</span></label>
+                        <input type="text" id="l-title" class="form-input"
+                            placeholder="e.g. Sony A7 IV Mirrorless Camera" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="l-category">Category <span
+                                    style="color:var(--accent-rose)">*</span></label>
+                            <select id="l-category" class="form-select" required>
+                                <option value="">Select category…</option>
+                                <option value="Electronics">📱 Electronics</option>
+                                <option value="Clothing">👗 Clothing</option>
+                                <option value="Sports">🏋️ Sports</option>
+                                <option value="Books">📚 Books</option>
+                                <option value="Furniture">🪑 Furniture</option>
+                                <option value="Other">🎸 Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="l-condition">Condition <span
+                                    style="color:var(--accent-rose)">*</span></label>
+                            <select id="l-condition" class="form-select" required>
+                                <option value="">Select condition…</option>
+                                <option value="New">✅ New</option>
+                                <option value="Like New">💎 Like New</option>
+                                <option value="Used">👍 Used</option>
+                                <option value="For Parts">🔧 For Parts</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="l-price">Price (NPR) <span
+                                    style="color:var(--accent-rose)">*</span></label>
+                            <input type="number" id="l-price" class="form-input" placeholder="0.00" min="0" step="0.01"
+                                required>
+                            <div class="form-hint">Enter 0 for free items</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="l-phone">WhatsApp Number <span
+                                    style="color:var(--accent-rose)">*</span></label>
+                            <input type="tel" id="l-phone" class="form-input" placeholder="e.g. 9812345678" required>
+                            <div class="form-hint">Used for "Contact Seller" button</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="l-desc">Description</label>
+                        <textarea id="l-desc" class="form-textarea"
+                            placeholder="Describe your item — condition details, what's included, reason for selling…"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Photo</label>
+                        <div class="upload-area" id="upload-area">
+                            <div class="upload-icon">📷</div>
+                            <p>Click to upload <span>up to 3 photos</span></p>
+                            <p style="font-size:0.75rem;color:var(--text-muted);margin-top:4px">PNG, JPG up to 10MB</p>
+                        </div>
+                        <input type="file" id="listing-image-input" accept="image/*" multiple style="display:none">
+                        <div id="listing-image-preview"></div>
+                    </div>
+                    <div style="display:flex;gap:12px;margin-top:8px">
+                        <button type="button" class="btn btn-ghost btn-full"
+                            onclick="closeModal('post-listing-modal')">Cancel</button>
+                        <button type="submit" class="btn btn-primary btn-full">🚀 Publish Listing</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── Footer ─── -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="nav-logo" style="font-size:1.3rem">
+                        <div class="logo-icon">🛍️</div>
+                        Trove
+                    </div>
+                    <p>Nepal's community marketplace for buying and selling new and second-hand items.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="marketplace.html">Electronics</a></li>
+                        <li><a href="marketplace.html">Clothing</a></li>
+                        <li><a href="marketplace.html">Sports</a></li>
+                        <li><a href="marketplace.html">Books</a></li>
+                        <li><a href="marketplace.html">Furniture</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Selling</h4>
+                    <ul>
+                        <li><a href="#" onclick="openModal('post-listing-modal');return false">Post a Listing</a></li>
+                        <li><a href="#">Seller Guide</a></li>
+                        <li><a href="#">Pricing Tips</a></li>
+                        <li><a href="#">Safe Meetups</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Report Item</a></li>
+                        <li><a href="#">Community Rules</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Trove. All rights reserved.</p>
+                <div class="footer-badges">
+                    <span class="footer-badge">🔒 Safe Trading</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+    <script src="main.js"></script>
+    <script src="auth.js"></script>
+    <script src="marketplace.js"></script>
+</body>
+
+</html>

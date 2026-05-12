@@ -1,0 +1,11 @@
+{
+  "name": "trove",
+  "version": "1.0.0",
+  "description": "Nepal's community marketplace — buy, sell & discover events",
+  "scripts": {
+    "start": "npx serve . --listen 3000 --no-clipboard",
+    "dev": "npx live-server --port=3000 --open=index.html --ignore=node_modules"
+  },
+  "keywords": ["marketplace", "nepal", "trove"],
+  "license": "MIT"
+}
